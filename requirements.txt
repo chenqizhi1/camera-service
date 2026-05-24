@@ -1,0 +1,9 @@
+fastapi==0.115.0
+uvicorn[standard]>=0.31.1
+opencv-python-headless==4.10.0.84
+loguru==0.7.2
+requests==2.32.3
+getmac==0.9.4
+onvif_zeep==0.2.12
+python-multipart>=0.0.9
+anyio>=4.5.0

@@ -1,0 +1,41 @@
+services:
+  camera-service:
+    image: chenqizhi1992/camera-service:latest
+    restart: unless-stopped
+    ports:
+      - "18080:8000"
+    environment:
+      # 摄像头配置
+      - CAMERA_USER=admin
+      - CAMERA_PASSWORD=11111
+      - CAMERA_IP=192.168.1.1
+      - CAMERA_PORT=554
+      - CAMERA_CHANNEL=1
+      - CAMERA_STREAM_TYPE=rtsp
+      - CAMERA_STREAM_QUALITY=1
+      
+      # ONVIF 配置
+      - ONVIF_CAMERA_PTZ_ENABLED=false
+      - ONVIF_CAMERA_IP=192.168.1.1
+      - ONVIF_CAMERA_PORT=80
+      - ONVIF_CAMERA_USERNAME=admin
+      - ONVIF_CAMERA_PASSWORD=11111
+    volumes:
+      - ./captures:/app/captures
+      - ./logs:/app/logs  # 添加日志卷
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - camera-net
+
+networks:
+  camera-net:
+    driver: bridge
+
+volumes:
+  captures:
+  logs:
